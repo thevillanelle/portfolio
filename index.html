@@ -380,7 +380,9 @@
   @media print {
     nav, .nav-tabs, .resume-controls, .print-btn, .resume-subtabs, .section:not(.active) { display: none !important; }
     main { padding-top: 0; }
-    .resume-view { display: block !important; }
+    .section:not(#section-resumes) { display: none !important; }
+    .resume-view { display: none !important; }
+    .resume-view.active { display: block !important; }
     body { font-size: 12px; }
   }
 
@@ -1359,6 +1361,7 @@ function setPortfolioTrack(track, skipUrlUpdate) {
   filterCases(targetCaseFilter, caseBtn);
   const resBtn = document.querySelector('#section-resumes .resume-subtab[data-resume-tab="' + normalized + '"]');
   if (resBtn) switchResume(normalized, resBtn);
+  applyGraphFocus(normalized);
   if (!skipUrlUpdate && window.history && window.history.replaceState) {
     try {
       const url = new URL(window.location.href);
@@ -1969,10 +1972,7 @@ function initGraph() {
     });
 
   svg.on('click',()=>{
-    nodeEl.attr('opacity',1);
-    linkEl.attr('stroke-opacity',0.25);
-    labelEl.attr('opacity',1);
-    gRef.select('.rare-labels').selectAll('text').attr('opacity',0.45);
+    applyGraphFocus(graphFocus);
     document.getElementById('skill-panel').style.display='none';
   });
 
@@ -2019,6 +2019,7 @@ function initGraph() {
   }
 
   simulation.on('tick', updatePositions);
+  setTimeout(() => applyGraphFocus(graphFocus), 0);
 
   // Auto-fit after simulation settles
   simulation.on('end', () => {
@@ -2124,9 +2125,35 @@ function showSkillPanel(node) {
 
 function closeSkillPanel(){
   document.getElementById('skill-panel').style.display='none';
-  nodeEl.attr('opacity',1);
-  linkEl.attr('stroke-opacity',0.25);
-  labelEl.attr('opacity',1);
+  applyGraphFocus(graphFocus);
+}
+
+
+// ── TRACK-AWARE GRAPH FOCUS ───────────────────────────────────
+const TRACK_PROJECTS = {
+  tech: new Set(['orbit','compliance-site','agentic-skills','sds-dictionary','slack-audit','doubles','pe-krystines']),
+  engagement: new Set(['at-home-program','panel-playbooks','eec-contributions','eec-university'])
+};
+const CROSSOVER_PROJECTS = new Set(['engagement-hub','seed-your-ideas']);
+let graphFocus = 'all';
+function applyGraphFocus(track) {
+  graphFocus = track || 'all';
+  if (!graphInited || !nodeEl) return;
+  const focusSet = TRACK_PROJECTS[graphFocus];
+  if (!focusSet) { nodeEl.attr('opacity',1); linkEl.attr('stroke-opacity',0.25); labelEl.attr('opacity',1); gRef.select('.rare-labels').selectAll('text').attr('opacity',0.45); return; }
+  const visible = new Set();
+  allLinks.forEach(l => {
+    const p = l.source.type==='project' ? l.source : l.target;
+    const s = l.source.type==='project' ? l.target : l.source;
+    if (focusSet.has(p.id) || CROSSOVER_PROJECTS.has(p.id)) { visible.add(p.id); visible.add(s.id); }
+  });
+  nodeEl.attr('opacity', d => visible.has(d.id) ? 1 : 0.07);
+  linkEl.attr('stroke-opacity', l => {
+    const p = l.source.type==='project' ? l.source : l.target;
+    return (focusSet.has(p.id) || CROSSOVER_PROJECTS.has(p.id)) ? 0.4 : 0.02;
+  });
+  labelEl.attr('opacity', d => visible.has(d.id) ? 1 : 0.07);
+  gRef.select('.rare-labels').selectAll('text').attr('opacity', d => visible.has(d.id) ? 0.45 : 0.04);
 }
 
 function filterGraph(cat,btn){
@@ -2135,8 +2162,7 @@ function filterGraph(cat,btn){
   if(!graphInited)return;
   const rareLabels = gRef ? gRef.select('.rare-labels').selectAll('text') : null;
   if(cat==='all'){
-    nodeEl.attr('opacity',1);linkEl.attr('stroke-opacity',0.25);labelEl.attr('opacity',1);
-    if(rareLabels) rareLabels.attr('opacity',0.45);
+    applyGraphFocus(graphFocus);
   } else{
     nodeEl.attr('opacity',d=>d.type==='project'||d.cat===cat?1:0.06);
     linkEl.attr('stroke-opacity',l=>{const s=l.source.cat||l.source.type,t=l.target.cat||l.target.type;return s===cat||t===cat?0.5:0.02;});
