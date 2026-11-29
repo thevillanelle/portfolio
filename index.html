@@ -366,8 +366,9 @@
   #cases-grid[data-filter="eec"] .eec-only { display: block !important; }
   #cases-grid[data-filter="eec"] .eec-inline { display: inline !important; }
   
-  /* When "All" is selected, SA-only cards must show their SA text */
-  #cases-grid[data-filter="all"] .case-card.sa-only { display: block !important; }
+  /* When "All" is selected, SA-only and EEC-only cards must both show */
+  #cases-grid[data-filter="all"] .case-card.sa-only,
+  #cases-grid[data-filter="all"] .case-card.eec-only { display: block !important; }
   #cases-grid[data-filter="all"] .case-card.sa-only .sa-only { display: block !important; }
   #cases-grid[data-filter="all"] .case-card.sa-only .sa-inline { display: inline !important; }
   .filter-btn.active { background: var(--blue) !important; color: white !important; border-color: var(--blue) !important; }
@@ -486,6 +487,7 @@
       <div class="bridge-title">Why holding both roles makes each half stronger</div>
       <p style="font-size:14px;color:var(--text-2);line-height:1.6;max-width:720px;">Running global engagement and compliance programs exposes operational friction first-hand; agentic engineering turns those bottlenecks into autonomous, auditable tools so neither role depends on manual heroics.</p>
       <div class="bridge-grid">
+        <div class="bridge-item"><strong>Stalled Panels &rarr; Playbooks + Diagnostic</strong>Coaching every panel one at a time did not scale, so the playbooks and a branching diagnostic finder turned program knowledge into a tool anyone can run.</div>
         <div class="bridge-item"><strong>Policy Drift &rarr; Compliance KB AI Sync</strong>Manual SOP updates inspired automated PR-to-training impact detection, <code>sgt_agent.py</code> drafting, and BM25-grounded Watson Q&amp;A.</div>
         <div class="bridge-item"><strong>Slack Idea Bottleneck &rarr; The Grid RLS</strong>Closing the feedback loop on <em>Seed Your Ideas</em> evolved from an Agentic AI Platform+MCP agent into Postgres RLS org-chain visibility inside The Grid.</div>
         <div class="bridge-item"><strong>Panel Friction &rarr; Gather Platform</strong>Facilitating AMR/EMEIA/APAC leads surfaced scattered playbooks; Gather turned them into 100+ templates, 11-city vendors, and AI tools.</div>
@@ -815,7 +817,7 @@
 
     <div class="case-tier sa-only" id="case-tier-programs-sa">Programs &amp; Initiatives</div>
     <div class="case-tier eec-only" id="case-tier-programs-eec">Programs</div>
-    <div class="card case-card fade-in" id="case-at-home-program" data-case="engagement-arc" onclick="toggleCase(this)">
+    <div class="card case-card fade-in eec-only" id="case-at-home-program" data-case="engagement-arc" onclick="toggleCase(this)">
       <div class="case-card-header">
         <div><h3>The At-Home Engagement Program</h3><p class="subtitle sa-only">Static-site builds on GitHub Enterprise Pages: AHA game site with Canvas-powered scoring and flip-card reveal, Drop the Beat with two-format facilitator guide, Remote Reboot publication with community submission form and resource archive, Annual Virtual Conference 2026 Miro virtual experience used by at-home and on-site employees</p><p class="subtitle eec-only">A sustained program built for and with the at-home population: panel-driven, iterated in real time, 59% participation</p></div>
         <span class="case-toggle">Expand</span>
@@ -857,7 +859,7 @@
 
     <!-- PE_KRYSTINESVERSION -->
     <!-- ENGAGEMENT PANEL PROGRAM -->
-    <div class="card case-card fade-in" id="case-panel-program" data-case="panel-program" onclick="toggleCase(this)">
+    <div class="card case-card fade-in eec-only" id="case-panel-program" data-case="panel-program" onclick="toggleCase(this)">
       <div class="case-card-header">
         <div><h3>The Engagement Panel Program</h3><p class="subtitle sa-only">A static presentations site on GitHub Enterprise Pages: monthly leads meeting decks split by region, an At-Home Committee deck, a holiday party proposal, and a reusable Volunteer Month recap template</p><p class="subtitle eec-only">Monthly leads meetings for Engagement Panels across AMR, EMEIA, and APAC: one shared process for planning events, a model for dividing the work, and a place for each region to show what it ran</p></div>
         <span class="case-toggle">Expand</span>
@@ -926,8 +928,59 @@
       </div>
     </div>
 
+    <!-- ENGAGEMENT PANEL PLAYBOOKS -->
+    <div class="card case-card fade-in eec-only" id="case-panel-playbooks" data-case="panel-playbooks" onclick="toggleCase(this)">
+      <div class="case-card-header">
+        <div><h3>Engagement Panel Playbooks</h3><p class="subtitle">A four-playbook operating system for launching, maintaining, refreshing, and running virtual events for engagement panels, plus a branching diagnostic that tells any panel lead which playbook to open and what to do first</p></div>
+        <span class="case-toggle">Expand</span>
+      </div>
+      <div class="case-tldr"><span class="case-tldr-badge">TL;DR</span><span class="case-tldr-text">Panels kept stalling for the same reasons: queue pressure, live-meeting fatigue, and silent channels. I turned what worked into four stage-based playbooks, each with an interactive deck and ready-to-send templates, and built a diagnostic interview that scores where a panel stands and returns a week-by-week plan. 21 guides, 9 interactive pages, and a finder that any lead can run in about 10 minutes.</span></div>
+      <div class="tags">
+        <span class="tag">Program Design</span><span class="tag">Facilitation</span><span class="tag">Diagnostic Design</span><span class="tag">Curriculum Design</span><span class="tag">Async Operations</span><span class="tag">Internal Communications</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js + jsdom Tests</span><span class="tag">Handoff Design</span>
+      </div>
+      <p class="case-summary">Every panel I worked with needed the same few things at different moments: a way to start, a rhythm to keep going, a way to recover when it stalled, and a way to run a standout event. Instead of coaching each panel one at a time, I wrote it down once, in four playbooks that cover the full lifecycle, and built a diagnostic so a lead does not have to guess which one applies. The goal is a panel that can run without me.</p>
+      <div class="case-expanded">
+        <div class="view-tabs" onclick="event.stopPropagation()">
+          <button class="view-tab active" data-view="technical" onclick="switchView(this,this.closest('.case-card'))">Technical</button>
+          <button class="view-tab" data-view="everyone" onclick="switchView(this,this.closest('.case-card'))">For Everyone</button>
+        </div>
+        <div class="case-view active" data-view="technical">
+          <div class="case-expanded-inner">
+            <div class="agentic-pipeline">
+              <div class="agentic-pipeline-label">How the toolkit routes a panel lead</div>
+              <div class="pipeline-steps">
+                <span class="pipeline-step">Diagnostic Interview</span><span class="pipeline-arrow">&rarr;</span>
+                <span class="pipeline-step">Scored on 4 Dimensions</span><span class="pipeline-arrow">&rarr;</span>
+                <span class="pipeline-step">Findings + Week-by-Week Plan</span><span class="pipeline-arrow">&rarr;</span>
+                <span class="pipeline-step">Scripts Filled With Their Answers</span><span class="pipeline-arrow">&rarr;</span>
+                <span class="pipeline-step">The Exact Deck + Docs to Open</span>
+              </div>
+            </div>
+            <div class="stage"><strong>The Diagnostic Finder</strong><p>A single-file HTML tool that runs a branching interview: 34 questions in total, with fewer on any one path, scored across four dimensions, producing 37 possible findings. It returns a week-by-week plan, an event countdown when an event is planned, scripts pre-filled with the lead&rsquo;s own answers, and the exact decks and documents to open. Every question has a &ldquo;Need a hint?&rdquo; control that explains why it is asked and what to listen for, so it works solo or with a co-lead beside you. Results export as Markdown or print to PDF, and answers save in the browser so a lead can stop and resume. The page and its written companion guide are generated from the same data, so the two cannot drift apart. The logic was tested against four sample personas in Node and jsdom.</p></div>
+            <div class="stage"><strong>Playbook 1: Starting a Committee From Scratch</strong><p>For a group with no charter, roster, cadence, or event library. A 10-slide interactive deck, a customizable member one-pager with a role and availability intake generator, a charter and governance template (objectives, representation targets, six-month terms, rotation rules, budget guardrails), a six-message Slack kit covering the full launch arc, a 1:1 discovery guide, a manager alignment briefing, and an event library template.</p></div>
+            <div class="stage"><strong>Playbook 2: Maintaining a Panel in Gather</strong><p>The steady-state operating rhythm: a quick reference for every tab in the panel lifecycle workspace, one-time Slack Workflow Builder webhook setup, three meeting layouts with four starter agendas, bandwidth indicators so leads can see capacity without asking, a pop-out meeting scribe, and a weekly, monthly, and quarterly maintenance checklist that ends with a structured six-month rotation handoff. Verified against the Gather repository.</p></div>
+            <div class="stage"><strong>Playbook 3: Refreshing a Stalled Panel</strong><p>Built from a real relaunch of a stalled regional panel and adapted from the at-home panel refresh. It replaces calendar-blocking live syncs with async planning, assigns work by what each member is excited about, and includes a diagnosis deck, a one-pager with a copy-paste role intake form, a Slack kit, an inquisitive 1:1 outreach guide for reconnecting with every member without triggering guilt, and a manager alignment briefing. Rolled out over four weeks.</p></div>
+            <div class="stage"><strong>Playbook 4: Executing a Virtual Event</strong><p>A 60-minute run of show with named tools, pre-event instructions, a living FAQ, and continuous music; a moderated Slack watch-party model with a lock and unlock sequence, pinned rules, a support group DM, and clear &ldquo;will respond, won&rsquo;t engage, escalate&rdquo; guardrails; and an interactive moderator console where the organizer enters event details once and gets every pre-show, live, moderation, and follow-up message ready to copy in one click. A prize fulfillment guide reuses the Winners Circle pattern, and explains how to frame events with no prizes.</p></div>
+            <div class="stage"><strong>Design Principles</strong><p>Five principles run through all four playbooks: a queue-first safety valve so primary work always comes first and tasks pause without guilt; nine modular role lanes sized at 15 to 30 minutes a week instead of vague volunteering; async by default with 48 to 72 hour review windows; zero-surprise event prep that names every tool; and a library-and-follow-through habit where every shipped event becomes a template and the follow-up comms are drafted before kickoff.</p></div>
+            <div class="stage"><strong>Packaging &amp; Handoff</strong><p>Delivered as one self-contained bundle with a single entry point, a unified README, and a handoff document with owner rules, decisions already made, a quality rubric, and the next gate. The Refresh playbook is live on the presentations site; the other three are packaged and queued for publication. The first live use of the virtual-event playbook is the upcoming December 4 vision board party, run as a 60-minute moderated event with both a digital and a printable track.</p></div>
+            <div class="outcome"><strong>Outcome</strong><p>Panels get a repeatable way to start, keep going, recover, and run standout events, and a diagnostic that points them to the right place in about ten minutes. It is a program-design deliverable built like a product: routed, tested, and packaged to be used without its author in the room.</p></div>
+          </div>
+        </div>
+        <div class="case-view" data-view="everyone">
+          <div class="case-expanded-inner">
+            <div class="stage"><strong>The Problem</strong><p>Engagement panels at different sites kept hitting the same wall. People are busy with their real work, live meetings fall apart when queues spike, channels go quiet, and every new event started from a blank page. Coaching each panel one at a time did not scale.</p></div>
+            <div class="stage"><strong>Four Playbooks, One Lifecycle</strong><p>Starting from nothing, keeping a panel going, bringing a stalled panel back, and running a standout virtual event. Each one has an interactive presentation you can click through, plus the real templates, Slack messages, checklists, and guides to copy and use.</p></div>
+            <div class="stage"><strong>Not Sure Where to Start?</strong><p>The diagnostic finder asks about ten minutes of questions about where your panel is today, with a hint on every one explaining why it matters. It then tells you which playbook to open, what to do this week, what to say, and who to say it to. It works on your own, or with a co-lead sitting next to you.</p></div>
+            <div class="stage"><strong>Built on a Few Simple Ideas</strong><p>Your main job always comes first and nobody should feel guilty pausing. Work is split into small lanes that fit in 15 to 30 minutes a week. Planning happens asynchronously instead of in another meeting. Events tell people exactly which tools to have ready. And every event leaves behind a template for the next one.</p></div>
+            <div class="stage"><strong>Why It Matters</strong><p>I built this because I want panels to run without me. The playbooks are the knowledge I would otherwise carry in my head, written down so any lead at any site can pick it up.</p></div>
+            <div class="outcome"><strong>Outcome</strong><p>A complete, shareable toolkit that helps any panel start, recover, and run great events on its own.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Employee Experience TEAM & EVENT CONTRIBUTIONS -->
-    <div class="card case-card fade-in" id="case-eec-contributions" data-case="eec-contributions" onclick="toggleCase(this)">
+    <div class="card case-card fade-in eec-only" id="case-eec-contributions" data-case="eec-contributions" onclick="toggleCase(this)">
       <div class="case-card-header">
         <div><h3>Engagement Team &amp; Event Contributions</h3><p class="subtitle sa-only">Six delivered builds: Engagement Academy (29-module LMS), Rotation Onboarding Hub (14-card SPA), Apollo &amp; Artemis crossword + Morse decoder, Agentic AI Platform onboarding SPA, Annual Virtual Conference 2026 Miro experience, and in-person event production across sites</p><p class="subtitle eec-only">The onboarding infrastructure for new Employee Experience team members, the virtual experience for Annual Virtual Conference 2026, and the event production and tooling built across the rotation</p></div>
         <span class="case-toggle">Expand</span>
@@ -1115,6 +1168,7 @@
           <li>Supported on-site Innovation Games execution in HQ Hub and contributed to three Enterprise Operations communications meetings (producing video content, moderating live Video Conferencing chat for remote attendees, and hosting an in-person watch party in NYC).</li>
           <li>Co-planned Annual Virtual Conference across all large Enterprise Operations locations (ordering, kitting, shipping), attended East Coast Hub in person to facilitate a Career Journey Panel, and built the Miro virtual Annual Virtual Conference experience (Everyday Excellence Award nominee).</li>
           <li>Designed and built Gather, the engagement planning platform in UAT across site panels: 10-step event portal, 100+ event templates, 11-city vendor directory, budget toolkit, task assignment (APAC Hub feedback), meeting notes (HQ Hub feedback), and integrated AI tools (including an agent contributed by the Shanghai panel lead).</li>
+          <li>Authored the Engagement Panel Playbooks: four lifecycle playbooks (launch, maintain, refresh, run a virtual event) with interactive decks and ready-to-send templates, plus a branching diagnostic finder (34 questions, four scored dimensions, 37 findings) that returns a week-by-week plan so any panel lead can run without me.</li>
           <li>Write and publish <em>Remote Reboot</em>, a twice-weekly at-home blog (issue 41+), with a daily Slack question that revived a quiet channel into steady conversation.</li>
           <li>Analyze sign-ups, participation, Slack reactions, and panel feedback after each event to shape future programming (translating a 50+ response candy jar thread into a recurring monthly activity proposal).</li>
           <li>Facilitated the virtual &ldquo;Culture &amp; Onboarding Forum&rdquo; new employee forum.</li>
@@ -1346,6 +1400,7 @@ function filterCases(filter, btn) {
     'case-tier-programs-eec',
     'case-at-home-program',
     'case-panel-program',
+    'case-panel-playbooks',
     'case-engagement-hub',
     'case-eec-contributions',
     'case-seed-your-ideas',
@@ -1364,6 +1419,7 @@ function filterCases(filter, btn) {
     'case-org-glossary',
     'case-slack-audit',
     'case-panel-program',
+    'case-panel-playbooks',
     'case-at-home-program',
     'case-pe-krystines',
     'case-eec-contributions',
@@ -1467,6 +1523,7 @@ const nodeData = [
   {id:"gather", label:"Gather", type:"project"},
   {id:"org-glossary", label:"Org Glossary Platform", type:"project"},
   {id:"at-home-program", label:"At-Home Program", type:"project"},
+  {id:"panel-playbooks", label:"Panel Playbooks", type:"project"},
   {id:"eec-contributions", label:"Engagement Contributions", type:"project"},
   {id:"seed-your-ideas", label:"Seed Your Ideas", type:"project"},
   {id:"eec-university", label:"Engagement Academy", type:"project"},
@@ -1640,6 +1697,8 @@ const rawLinks = [
   ...["Python","FastAPI","SQLite","Docker","Enterprise-PaaS","Immutable-ID","RBAC","OWASP-Headers","REST-API","Structured-Logging","WAL-Mode","pytest","openpyxl","slowapi","HTML","CSS","JavaScript","CSS-Variables"].map(t=>({s:"org-glossary",t})),
   // at-home-program
   ...["Wrike","Keynote","Video Conferencing","Cloud Document Store","Collaborative Docs","Numbers","Accessibility-Design","Miro","HTML","CSS","JavaScript","Leaflet","localStorage","GitHub-Pages","GitHub-Actions","Program-Design","Comms-Planning","Engagement-Strat","Employee-Experience","Internal-Comms","Virtual-Exp-Design","Recognition-Programs","Storytelling","Video-Production","UX-Research","Editorial-Writing","Distributed-Leadership","Cross-functional-Leadr","Global-Coord","Engagement-Metrics","Drop-the-Beat","Async-Event-Design","Publication-Design","Canvas-API","Force-Physics","Custom-Scoring","CSS-Variables","Formspree","Event-Planning","Proposal-Writing","Product-Design","Curriculum","Fuzzy-Search","Event-Production"].map(t=>({s:"at-home-program",t})),
+  // panel-playbooks
+  ...["Program-Design","Curriculum","Onboarding-Design","Tech-Writing","Engagement-Strat","Event-Planning","Async-Event-Design","Employee-Experience","Internal-Comms","Product-Design","UX-Research","Distributed-Leadership","Global-Coord","HTML","CSS","JavaScript","localStorage","Node-Testing","Accessibility-Design","Leadership-Handoff","Engagement-Metrics","Comms-Planning","Event-Production"].map(t=>({s:"panel-playbooks",t})),
   // eec-contributions
   ...["Wrike","Keynote","Video Conferencing","Cloud Document Store","Collaborative Docs","Numbers","Catering-Logistics","CLI-Terminal","HTML","CSS","JavaScript","Canvas-API","Force-Physics","Custom-Scoring","localStorage","CSS-Variables","Formspree","GitHub-Pages","GitHub-Actions","Docker","Enterprise-PaaS","Python","FastAPI","SQLite","Event-Planning","Program-Design","Comms-Planning","Proposal-Writing","Product-Design","Curriculum","Fuzzy-Search","Employee-Experience","Internal-Comms","Virtual-Exp-Design","Event-Production","Puzzle-Design","Internal-Events-Portal"].map(t=>({s:"eec-contributions",t})),
   // seed-your-ideas
@@ -1830,6 +1889,7 @@ const projectSummaries = {
   "gather": {"name":"Gather","color":"#34aadc","caseId":"gather"},
   "org-glossary": {"name":"Org Glossary Platform","color":"#34C759","caseId":"org-glossary"},
   "at-home-program": {"name":"At-Home Program","color":"#FF9F0A","caseId":"engagement-arc"},
+  "panel-playbooks": {"name":"Engagement Panel Playbooks","color":"#AF52DE","caseId":"panel-playbooks"},
   "eec-contributions": {"name":"Engagement Contributions","color":"#C4956A","caseId":"eec-contributions"},
   "seed-your-ideas": {"name":"Seed Your Ideas","color":"#FF375F","caseId":"seed-your-ideas"},
   "eec-university": {"name":"Engagement Academy","color":"#ffd60a","caseId":"eec-contributions"},
