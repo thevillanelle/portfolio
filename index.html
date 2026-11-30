@@ -376,6 +376,19 @@
   .case-tier { font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-2); padding:32px 0 12px; margin-top:4px; border-top:1px solid var(--border); }
   .case-tier:first-child { border-top:none; padding-top:4px; }
 
+
+  /* ── FALLING-EMOJI BACKDROP (case studies with data-fall) ── */
+  .case-card[data-fall] .case-expanded { position: relative; }
+  .fall-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; container-type: size; }
+  .fall-layer span { position: absolute; top: 0; left: var(--x); font-size: var(--s); opacity: var(--o); line-height: 1; will-change: transform; animation: fall var(--d) linear var(--dl) infinite; }
+  @keyframes fall { from { transform: translate3d(0,-10cqh,0) rotate(0deg); } to { transform: translate3d(var(--dx),110cqh,0) rotate(var(--r)); } }
+  .case-card[data-fall] .case-expanded:not(.open) .fall-layer span { animation-play-state: paused; }
+  .case-card[data-fall] .view-tabs, .case-card[data-fall] .case-view { position: relative; z-index: 1; }
+  .paper { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 18px 18px 8px; margin: 26px clamp(6px, 7%, 64px) 22px; cursor: default; }
+  @supports not (height: 1cqh) { .fall-layer { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .fall-layer span { animation: none; transform: translate3d(0, calc(var(--ty) * 1cqh), 0); } }
+  @media print { .fall-layer { display: none !important; } }
+
   /* PRINT */
   @media print {
     nav, .nav-tabs, .resume-controls, .print-btn, .resume-subtabs, .section:not(.active) { display: none !important; }
@@ -841,7 +854,7 @@
             <div class="stage"><strong>Annual Virtual Conference 2026: Virtual Experience</strong><p>Designed and delivered the complete virtual experience for Annual Virtual Conference 2026, the org-wide annual conference for Enterprise Risk &amp; Operations, in Miro. Built from scratch: navigation hub, Virtual Poster Gallery (8+ teams across Compliance, Platforms, Retail, Operations, Shared Services), peer Recognition Wall, and six role-specific Learning &amp; Career Pathway profiles built from internal role documentation. Nominated for an Everyday Excellence Award. Annual Virtual Conference was planned by the Employee Experience team across all large Enterprise Operations locations; attended East Coast Hub in person and facilitated a Career Journey Panel at the request of my Area Manager, with questions customized to each leader. Produced two recap videos: a 30-second cut extended to 60 seconds at leadership request, with the final version featured in the quarterly all-hands. At-home and on-site employees asked to keep using the virtual experience afterward.</p></div>
             <div class="stage"><strong>Drop the Beat</strong><a href="https://thevillanelle.github.io/drop-the-beat" target="_blank">thevillanelle.github.io/drop-the-beat</a><p>An Enterprise Operations DJ Day built in two formats. <strong>Hybrid (delivered):</strong> a 4-hour live synchronous event for the Enterprise Risk team: 13 participants, one Video Conferencing call open throughout, djay running alongside Video Conferencing simultaneously. Five-block run of show: icebreaker (0:00–0:20, intros plus live setup confirmation, every participant confirms djay is open, streaming connected, headphones in before moving on), facilitator demo of djay app basics (0:20–0:30, live walkthrough of the decks, crossfader, sync, and record button), open exploration (0:30–1:00, self-directed, participants choose Video Library tutorials or free mixing at their own pace, breakout rooms available), dance party (1:00–close, most confident participant takes the decks and the session transforms from lesson to party, facilitator steps in if no one volunteers), close-out (DJ name round: go around the full room, everyone picks their DJ name, then all post it to the Global Compliance Slack channel). Facilitation methodology documented across three areas: remote energy management (start and end every share-out round with a remote participant to signal remote voices anchor the group; call remote participants by name from the room; read Video Conferencing chat aloud; cameras on during all mix sessions), hybrid Video Conferencing mechanics (one camera per person, no group room shots, so everyone is on equal footing; headphones in even in-person for clean audio and equal headspace; Video Conferencing chat used as the shared group channel for both populations), Buddy Pair mechanic (during open exploration, the facilitator calls pairs by name, one in-person with one remote, they DM each other, pick a song, and mix it simultaneously, building a 1:1 cross-room connection; if 13 doesn't divide evenly, one trio gets a different prompt). Audio sharing: djay and Video Conferencing must be on the same device, participants wanting to share their mix via screenshare need both apps on the same machine. <strong>Fully Remote (launched):</strong> 1.5-hour sessions, two skill levels, six sessions total: 4 Beginner sessions (Jul 28–Aug 4, session type "First Time on the Decks": facilitator walkthrough of djay basics, 30 minutes of free play, volunteers share, dance party close) and 2 Intermediate sessions (Aug 5–6, session type "Jam Session": no walkthrough, straight to building a full set, volunteers share, dance party close). Sessions run 4–5 participants each. Complete facilitator guide ships with the event site: tabbed hybrid/remote format, level-specific run of show and facilitation callouts for each. The djay app is free for all Apple employees via enterprise software license. Built as a single static HTML file with a separate facilitator-guide.html: CSS :target for tab navigation, no framework, no dependencies.</p></div>
             <div class="stage"><strong>AHA After School Hangout</strong><a href="https://thevillanelle.github.io/aha-after-school-hangout" target="_blank">thevillanelle.github.io/aha-after-school-hangout</a><p>A fully planned and executed virtual team engagement event built specifically for the at-home population: retro arcade aesthetic built with Press Start 2P and Nunito fonts, custom neon glow animations, CRT scanline overlay, five game categories, three prize tracks (Activity Passport Champion, High Score Heroes, Raffle). The event started as a Keynote. Then the problem became clear: you can't submit a screenshot to a Keynote. Rebuilt in Agentic AI Platform as a proper site: submission flow validates @company.com email, opens a pre-filled mailto: structured as a formatted email body, replaces the form with a success state on submit. The panel had pushed for this event. 88 of 150 at-home employees participated: 59% of the entire at-home population.  Winners selected and announced via a dedicated Winners Circle page (winners.html): flip-card reveal with confetti on load, three prize track winners displayed with their winning activity and score, accessibility mode maintained across both pages. Winners notified and awaiting their prizes.</p></div>
-            <div class="stage"><strong>Remote Reboot</strong><a href="https://thevillanelle.github.io/global-recess" target="_blank">thevillanelle.github.io/global-recess</a><p>A twice-weekly publication for the Enterprise Operations at-home population: each issue pairs something to look at with a question answerable via emoji or thread. The format came directly from an At-Home Panel meeting: the panel said what they wanted, and this is it. 43 issues published on a Tuesday and Thursday rotation. Issue 001: a day-in-the-life dispatch from East Coast Hub during Annual Virtual Conference 2026. Issue 002: a team spotlight on a long-time remote employee who transitioned to in-person, a story chosen specifically to resonate with an at-home audience. Grew to 30+ interactions per issue, twice a week. Four content types: Day in the Life, Pet Corner, Desk Tour, Team Spotlight. submit.html: community submission form, readers submit their own content by choosing a category, adding their name and a note, and the form opens a pre-filled mailto to the editor. resources.html: curated resource archive surfaced from across the issues, five categories (Events, AI Tools, Wellness, Platforms, Podcasts) with enterprise-internal tools, wellness apps, and community platforms drawn across issues. Published on GitHub Enterprise Pages, light and dark mode, Apple system font stack, no framework, no dependencies.</p></div>
+            <div class="stage"><strong>Remote Reboot</strong><p>A twice-weekly publication for the Enterprise Operations at-home population: each issue pairs something to look at with a question answerable via emoji or thread. The format came directly from an At-Home Panel meeting: the panel said what they wanted, and this is it. 43 issues published on a Tuesday and Thursday rotation. Issue 001: a day-in-the-life dispatch from East Coast Hub during Annual Virtual Conference 2026. Issue 002: a team spotlight on a long-time remote employee who transitioned to in-person, a story chosen specifically to resonate with an at-home audience. Grew to 30+ interactions per issue, twice a week. Four content types: Day in the Life, Pet Corner, Desk Tour, Team Spotlight. submit.html: community submission form, readers submit their own content by choosing a category, adding their name and a note, and the form opens a pre-filled mailto to the editor. resources.html: curated resource archive surfaced from across the issues, five categories (Events, AI Tools, Wellness, Platforms, Podcasts) with enterprise-internal tools, wellness apps, and community platforms drawn across issues. Published on GitHub Enterprise Pages, light and dark mode, Apple system font stack, no framework, no dependencies.</p></div>
             <div class="stage"><strong>Halloween Spirit Week</strong><p>Led Halloween Spirit Week across West Coast Hub, East Coast Hub, HQ Hub, and at-home. The candy jar counting thread drew more than 50 responses while the photo contest saw a lighter response, so the results became a proposal for a monthly counting activity.</p></div>
             <div class="outcome"><strong>What This Program Demonstrates</strong><p>A program built on a simple premise: if you want to engage a population, include them in how you design the engagement. Panel → format. Panel → accessibility. Events → data. Data → proposal. 59% participation on a voluntary event. Winners selected, announced, and notified: a Winners Circle page with flip-card reveals and confetti closes the loop on the AHA Hangout. A 4-hour hybrid DJ event delivered to the Compliance team, with fully remote sessions launched through August 2026, three skill-level tracks, capped sessions at two time zones per level. A publication that people actually reply to. 43 issues, 30+ interactions twice a week.</p></div>
           </div>
@@ -855,6 +868,44 @@
             <div class="stage"><strong>Halloween Spirit Week</strong><p>A week of Halloween activities across West Coast Hub, East Coast Hub, HQ Hub, and at-home. The candy jar counting thread drew more than 50 responses. The photo contest saw a lighter response. That pointed to what the team enjoys, and became a proposal for a monthly counting activity.</p></div>
             <div class="outcome"><strong>What This Program Demonstrates</strong><p>59% participation on a voluntary event. A DJ day designed to work across every time zone with no live session. A publication people actually reply to. The through-line: if you want to engage a population, include them in designing the engagement. Panel → format. Panel → accessibility mode. Events → data. Results → more.</p></div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REMOTE REBOOT -->
+    <div class="card case-card fade-in eec-only" id="case-remote-reboot" data-case="remote-reboot" data-fall="📰 🗞️ 📡 📢 🔔 📬 ✉️ 📍 🐾 🖥️ ✨ 🏠" onclick="toggleCase(this)">
+      <div class="case-card-header">
+        <div><h3>Remote Reboot</h3><p class="subtitle">A publication for the at-home population: each issue pairs something to look at with a question you can answer with an emoji or in a thread</p></div>
+        <span class="case-toggle">Expand</span>
+      </div>
+      <div class="case-tldr"><span class="case-tldr-badge">TL;DR</span><span class="case-tldr-text">43 issues since early June, about two a week, on a static site with no build step. The format came from the At-Home Engagement Panel, and readers can send in their own content.</span></div>
+      <div class="tags">
+        <span class="tag">Publication Design</span><span class="tag">Editorial Writing</span><span class="tag">Internal Communications</span><span class="tag">Async Engagement</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Light and Dark Themes</span><span class="tag">Static Site</span>
+      </div>
+      <p class="case-summary">At-home employees had no communications written for their experience, and all-hands content lands differently when you are not in the building. Remote Reboot is a short, visual issue about twice a week that gives them something to look at and an easy way to answer.</p>
+      <div class="case-expanded">
+        <div class="view-tabs" onclick="event.stopPropagation()">
+          <button class="view-tab active" data-view="technical" onclick="switchView(this,this.closest('.case-card'))">Technical</button>
+          <button class="view-tab" data-view="everyone" onclick="switchView(this,this.closest('.case-card'))">For Everyone</button>
+        </div>
+        <div class="case-view active" data-view="technical">
+          <div class="case-expanded-inner"><div class="paper" onclick="event.stopPropagation()">
+            <div class="stage"><strong>The Site</strong><p>A static site on GitHub Pages: an index, one folder per issue, a submit page, a resources page, and a Winners Circle page. There is no framework and no build step, and one small script handles the light and dark themes.</p></div>
+            <div class="stage"><strong>One Format, Many Kinds of Issue</strong><p>Every issue pairs something to look at with a question answerable with an emoji or in a thread, so an hourly employee can reply with one tap. Badges include Day in the Life, Pet Corner, Desk Tour, and Team Spotlight, and some issues are resource guides.</p></div>
+            <div class="stage"><strong>Submissions Without a Server</strong><p>The submit page builds a pre-filled email to the editor, so readers can send in their own content and there is no server to run.</p></div>
+            <div class="stage"><strong>Resources Archive</strong><p>A resources page collects the links that came up across issues, and issue 030 explains why each one is there.</p></div>
+            <div class="stage"><strong>Cadence and Range</strong><p>43 issues between early June and November 20, about 1.8 a week. Topics include the AI tools employees already have, home-office culture, life after the commute, the holidays away from the office, and the home workspace benefit.</p></div>
+            <div class="outcome"><strong>Outcome</strong><p>A publication the panel asked for, kept going for 43 issues on a site with no moving parts. Issue 002, a team spotlight, drew 7 replies and broad emoji engagement.</p></div>
+          </div></div>
+        </div>
+        <div class="case-view" data-view="everyone">
+          <div class="case-expanded-inner"><div class="paper" onclick="event.stopPropagation()">
+            <div class="stage"><strong>Why It Exists</strong><p>At-home employees had no communications that spoke to their experience. Content written for an all-hands does not land the same way when you are not in the building.</p></div>
+            <div class="stage"><strong>Where the Format Came From</strong><p>It came straight from an At-Home Engagement Panel meeting. The panel said what they wanted: something to look at, and a question you can answer with an emoji or in a thread.</p></div>
+            <div class="stage"><strong>What You Find in an Issue</strong><p>A day in the life from somewhere new, a pet, a desk setup, a teammate&rsquo;s story, or a guide to something useful. Issue 001 was filed from the road during the annual conference.</p></div>
+            <div class="stage"><strong>Add Your Own</strong><p>Anyone can send in a story, a pet, or a desk through the submit page. A question of the day in Slack sits alongside it and brought a quiet channel back to steady conversation.</p></div>
+            <div class="outcome"><strong>Outcome</strong><p>43 issues so far, and a reader can answer any of them in one tap.</p></div>
+          </div></div>
         </div>
       </div>
     </div>
@@ -1402,6 +1453,7 @@ function filterCases(filter, btn) {
   ] : filter === 'eec' ? [
     'case-tier-programs-eec',
     'case-at-home-program',
+    'case-remote-reboot',
     'case-panel-program',
     'case-panel-playbooks',
     'case-engagement-hub',
@@ -1424,6 +1476,7 @@ function filterCases(filter, btn) {
     'case-panel-program',
     'case-panel-playbooks',
     'case-at-home-program',
+    'case-remote-reboot',
     'case-pe-krystines',
     'case-eec-contributions',
     'case-seed-your-ideas',
@@ -1476,12 +1529,36 @@ function switchView(btn, card) {
   card.querySelectorAll('.case-view').forEach(v => v.classList.toggle('active', v.dataset.view === btn.dataset.view));
 }
 
+
+// ── FALLING EMOJI BACKDROP ───────────────────────────────────
+function mountFall(card) {
+  const exp = card.querySelector('.case-expanded');
+  if (!exp || !card.dataset.fall || exp.querySelector('.fall-layer')) return;
+  const set = card.dataset.fall.split(/\s+/).filter(Boolean);
+  const n = window.matchMedia('(max-width: 640px)').matches ? 10 : 22;
+  const layer = document.createElement('div');
+  layer.className = 'fall-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    const inMargin = Math.random() < 0.7;
+    const x = inMargin ? (Math.random() < 0.5 ? Math.random() * 7 : 93 + Math.random() * 5) : Math.random() * 95;
+    s.textContent = set[i % set.length];
+    s.style.cssText = '--x:' + x.toFixed(1) + '%;--s:' + (20 + Math.random() * 16).toFixed(0) + 'px;--o:' + (0.55 + Math.random() * 0.4).toFixed(2) +
+      ';--d:' + (9 + Math.random() * 9).toFixed(1) + 's;--dl:-' + (Math.random() * 14).toFixed(1) + 's;--dx:' + ((Math.random() - 0.5) * 60).toFixed(0) +
+      'px;--r:' + ((Math.random() - 0.5) * 160).toFixed(0) + 'deg;--ty:' + (Math.random() * 100).toFixed(0);
+    layer.appendChild(s);
+  }
+  exp.insertBefore(layer, exp.firstChild);
+}
+
 // ── CASE EXPAND ────────────────────────────────────────────────
 function toggleCase(card) {
   const expanded = card.querySelector('.case-expanded');
   const toggle = card.querySelector('.case-toggle');
   const isOpen = expanded.classList.contains('open');
   expanded.classList.toggle('open', !isOpen);
+  if (!isOpen) mountFall(card);
   toggle.textContent = isOpen ? 'Expand' : 'Collapse';
   if (!isOpen) {
     const track = document.documentElement.getAttribute('data-track') || 'tech';
@@ -1527,6 +1604,7 @@ const nodeData = [
   {id:"org-glossary", label:"Org Glossary Platform", type:"project"},
   {id:"at-home-program", label:"At-Home Program", type:"project"},
   {id:"panel-playbooks", label:"Panel Playbooks", type:"project"},
+  {id:"remote-reboot", label:"Remote Reboot", type:"project"},
   {id:"eec-contributions", label:"Engagement Contributions", type:"project"},
   {id:"seed-your-ideas", label:"Seed Your Ideas", type:"project"},
   {id:"eec-university", label:"Engagement Academy", type:"project"},
@@ -1702,6 +1780,8 @@ const rawLinks = [
   ...["Wrike","Keynote","Video Conferencing","Cloud Document Store","Collaborative Docs","Numbers","Accessibility-Design","Miro","HTML","CSS","JavaScript","Leaflet","localStorage","GitHub-Pages","GitHub-Actions","Program-Design","Comms-Planning","Engagement-Strat","Employee-Experience","Internal-Comms","Virtual-Exp-Design","Recognition-Programs","Storytelling","Video-Production","UX-Research","Editorial-Writing","Distributed-Leadership","Cross-functional-Leadr","Global-Coord","Engagement-Metrics","Drop-the-Beat","Async-Event-Design","Publication-Design","Canvas-API","Force-Physics","Custom-Scoring","CSS-Variables","Formspree","Event-Planning","Proposal-Writing","Product-Design","Curriculum","Fuzzy-Search","Event-Production"].map(t=>({s:"at-home-program",t})),
   // panel-playbooks
   ...["Program-Design","Curriculum","Onboarding-Design","Tech-Writing","Engagement-Strat","Event-Planning","Async-Event-Design","Employee-Experience","Internal-Comms","Product-Design","UX-Research","Distributed-Leadership","Global-Coord","HTML","CSS","JavaScript","localStorage","Node-Testing","Accessibility-Design","Leadership-Handoff","Engagement-Metrics","Comms-Planning","Event-Production"].map(t=>({s:"panel-playbooks",t})),
+  // remote-reboot
+  ...["Publication-Design","Editorial-Writing","Internal-Comms","Storytelling","Comms-Planning","Employee-Experience","Async-Event-Design","HTML","CSS","JavaScript","CSS-Variables","GitHub-Pages"].map(t=>({s:"remote-reboot",t})),
   // eec-contributions
   ...["Wrike","Keynote","Video Conferencing","Cloud Document Store","Collaborative Docs","Numbers","Catering-Logistics","CLI-Terminal","HTML","CSS","JavaScript","Canvas-API","Force-Physics","Custom-Scoring","localStorage","CSS-Variables","Formspree","GitHub-Pages","GitHub-Actions","Docker","Enterprise-PaaS","Python","FastAPI","SQLite","Event-Planning","Program-Design","Comms-Planning","Proposal-Writing","Product-Design","Curriculum","Fuzzy-Search","Employee-Experience","Internal-Comms","Virtual-Exp-Design","Event-Production","Puzzle-Design","Internal-Events-Portal"].map(t=>({s:"eec-contributions",t})),
   // seed-your-ideas
@@ -1893,6 +1973,7 @@ const projectSummaries = {
   "org-glossary": {"name":"Org Glossary Platform","color":"#34C759","caseId":"org-glossary"},
   "at-home-program": {"name":"At-Home Program","color":"#FF9F0A","caseId":"engagement-arc"},
   "panel-playbooks": {"name":"Engagement Panel Playbooks","color":"#AF52DE","caseId":"panel-playbooks"},
+  "remote-reboot": {"name":"Remote Reboot","color":"#FF9F0A","caseId":"remote-reboot"},
   "eec-contributions": {"name":"Engagement Contributions","color":"#C4956A","caseId":"eec-contributions"},
   "seed-your-ideas": {"name":"Seed Your Ideas","color":"#FF375F","caseId":"seed-your-ideas"},
   "eec-university": {"name":"Engagement Academy","color":"#ffd60a","caseId":"eec-contributions"},
@@ -2051,6 +2132,7 @@ function goToCase(caseId) {
     const toggle = card.querySelector('.case-toggle');
     if (expanded && !expanded.classList.contains('open')) {
       expanded.classList.add('open');
+      mountFall(card);
       if (toggle) toggle.textContent = 'Collapse';
     }
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2132,7 +2214,7 @@ function closeSkillPanel(){
 // ── TRACK-AWARE GRAPH FOCUS ───────────────────────────────────
 const TRACK_PROJECTS = {
   tech: new Set(['the-grid','risk-training-academy','agentic-skills','org-glossary','slack-audit','doubles','pe-krystines']),
-  engagement: new Set(['at-home-program','panel-playbooks','eec-contributions','eec-university'])
+  engagement: new Set(['at-home-program','panel-playbooks','remote-reboot','eec-contributions','eec-university'])
 };
 const CROSSOVER_PROJECTS = new Set(['gather','seed-your-ideas']);
 let graphFocus = 'all';
